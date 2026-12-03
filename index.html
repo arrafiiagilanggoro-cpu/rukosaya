@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RukoKita – Sewa ruko langsung dari pemilik</title>
+<meta name="description" content="RukoKita mempertemukan penyewa dengan mitra pemilik ruko: tempat usaha, kantor, toko, dan gudang kecil.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{--dk:#37474f;--dk2:#1c2428;--yl:#fcc400;--tl:#0f8f7f;--bg:#f5f7f9;--bd:#dfe5e9;--mu:#5d6b73;--bad:#c62828}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{margin:0;font:16px/1.55 Barlow,system-ui,sans-serif;background:var(--bg);color:var(--dk2)}
+h1,h2,h3,.lg{font-family:"Barlow Condensed",Impact,sans-serif;line-height:1.1;margin:0}
+header{position:sticky;top:0;z-index:20;background:var(--dk);background-image:repeating-linear-gradient(90deg,transparent 0 50px,rgba(255,255,255,.04) 50px 52px);color:#fff}
+.w{max-width:1180px;margin:0 auto;padding:0 20px}
+.nv{display:flex;flex-wrap:wrap;gap:6px 20px;align-items:center;padding:14px 0}
+.nv a{color:#fff;text-decoration:none;font:600 19px "Barlow Condensed",sans-serif}.nv a:hover{color:var(--yl)}
+.brand{color:var(--yl)!important;font-size:30px!important;margin-right:6px}.sp{flex:1}
+.b{border:0;border-radius:6px;padding:9px 16px;font:600 17px "Barlow Condensed",sans-serif;cursor:pointer;background:var(--tl);color:#fff;text-decoration:none;display:inline-block}
+.b.o{background:transparent;border:2px solid #fff}.b.y{background:var(--yl);color:var(--dk2)}.b.r{background:var(--bad)}.b.s{padding:4px 10px;font-size:15px}.b.g{background:#fff;color:var(--dk2);border:1px solid var(--bd)}
+.hero{background:var(--dk);background-image:repeating-linear-gradient(90deg,transparent 0 50px,rgba(255,255,255,.04) 50px 52px);padding:50px 0 44px;color:#fff}
+.hc{background:var(--yl);color:var(--dk2);border:6px solid var(--dk2);box-shadow:10px 10px 0 var(--dk2);padding:28px 36px;max-width:960px}
+.hc h1{font-size:clamp(34px,6vw,62px)}.hc p{font-size:19px;margin:12px 0 0}
+.sr{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}.sr>*{flex:1 1 200px}
+input,select,textarea{width:100%;padding:13px 15px;border:1px solid var(--bd);border-radius:6px;font:inherit;background:#fff;color:var(--dk2)}
+label{display:block;font-size:14px;color:var(--mu);margin:10px 0 3px}
+section{padding:46px 0}section h2{font-size:38px}.mu{color:var(--mu)}
+.g{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px;margin-top:20px}
+.c{background:#fff;border:1px solid var(--bd);border-radius:8px;padding:18px;display:flex;flex-direction:column;gap:6px}
+.c.t{cursor:pointer}.c.t:hover{border-color:var(--yl);box-shadow:0 0 0 2px var(--yl)}
+.tg{align-self:flex-start;background:var(--yl);padding:2px 12px;border-radius:5px;font-weight:600;font-size:14px}
+.pr{font:700 26px "Barlow Condensed",sans-serif;color:var(--tl)}
+.ic{height:92px;border-radius:6px;background:linear-gradient(135deg,#455a64,#263238);display:grid;place-items:center;font-size:44px}
+.st{counter-reset:s}.st .c::before{counter-increment:s;content:counter(s);font:700 34px "Barlow Condensed";color:var(--yl);background:var(--dk);width:44px;height:44px;border-radius:50%;display:grid;place-items:center}
+details{background:#fff;border:1px solid var(--bd);border-radius:8px;padding:12px 16px;margin-bottom:10px}summary{cursor:pointer;font-weight:600}
+footer{background:var(--dk2);color:#cfd8dc;padding:30px 0;text-align:center;font-size:14px}
+#md{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;align-items:flex-start;justify-content:center;overflow:auto;z-index:50;padding:30px 12px}
+#md>div{background:#fff;border-radius:10px;padding:22px;width:100%;max-width:560px}#md h3{font-size:30px;margin-bottom:6px}
+.tb{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:14.5px;background:#fff}th,td{padding:9px 8px;border-bottom:1px solid var(--bd);text-align:left;vertical-align:top}th{background:#eef2f4}
+.tab{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}.tab button{background:#fff;border:1px solid var(--bd);padding:8px 16px;border-radius:20px;cursor:pointer;font:600 17px "Barlow Condensed"}.tab .on{background:var(--dk);color:#fff}
+.sv{font:700 36px "Barlow Condensed"}.st2{padding:2px 9px;border-radius:10px;font-size:13px;background:#e0e6e9;font-weight:600}.st2.ok{background:#c8f0e0;color:#075}.st2.no{background:#fbd5d5;color:#a00}.st2.wt{background:#fff0b8}
+#toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--dk2);color:#fff;padding:10px 18px;border-radius:8px;z-index:60;display:none}
+.row{display:flex;gap:12px;flex-wrap:wrap}.row>*{flex:1 1 150px}
+</style></head><body>
+<header><div class="w"><div class="nv" id="nv"></div></div></header>
+<div id="site">
+<div class="hero"><div class="w"><div class="hc"><h1>Ruko untuk usaha, kantor, toko, dan gudang kecil</h1><p>Cari langsung dari <b>mitra pemilik ruko</b>, ajukan sewa tanpa perantara.</p></div>
+<div class="sr"><input id="fq" placeholder="Cari kota atau alamat, misal: Depok"><select id="ft"><option value="">Semua jenis</option></select><input id="fm" type="number" min="0" placeholder="Harga maks. per bulan"><button class="b y" id="fgo">Cari ruko</button></div></div></div>
+<section id="jenis"><div class="w"><h2>Pilih sesuai kebutuhan</h2><p class="mu">Klik salah satu jenis untuk langsung melihat ruko yang cocok.</p><div class="g" id="jg"></div></div></section>
+<section id="daftar" style="background:#fff"><div class="w"><h2>Daftar Ruko</h2><p class="mu" id="cnt"></p><div class="g" id="rg"></div></div></section>
+<section id="cara"><div class="w"><h2>Cara Kerja</h2><div class="g st"><div class="c"><h3>Cari dan pilih ruko</h3><span>Filter berdasarkan kota, jenis, dan anggaran.</span></div><div class="c"><h3>Ajukan sewa</h3><span>Pilih tanggal mulai dan lama sewa, lalu kirim pengajuan.</span></div><div class="c"><h3>Mitra menyetujui</h3><span>Pemilik ruko memeriksa dan menyetujui pengajuan Anda.</span></div><div class="c"><h3>Bayar dan mulai sewa</h3><span>Bayar lewat transfer atau QRIS, admin mengonfirmasi, ruko siap dipakai.</span></div></div></div></section>
+<section id="masuk" style="background:#fff"><div class="w"><h2>Cara Masuk</h2><div class="g"><div class="c"><span class="tg">Penyewa</span><b>Cari dan sewa ruko</b><span>Daftar sebagai penyewa untuk mengajukan sewa, membayar, dan memantau status.</span></div><div class="c"><span class="tg">Mitra</span><b>Sewakan ruko Anda</b><span>Daftar sebagai mitra, tunggu verifikasi admin, lalu pasang ruko dan kelola pengajuan.</span></div><div class="c"><span class="tg">Admin</span><b>Kelola platform</b><span>Verifikasi mitra, konfirmasi pembayaran, dan atur data situs.</span></div></div><p><button class="b" data-a="reg">Daftar sekarang</button> <button class="b g" data-a="login">Masuk</button></p></div></section>
+<section id="faq"><div class="w"><h2>FAQ</h2><div style="margin-top:16px">
+<details><summary>Apakah ada biaya layanan?</summary><p class="mu">Ada biaya layanan platform yang ditampilkan jelas sebelum Anda membayar.</p></details>
+<details><summary>Bagaimana cara membayar?</summary><p class="mu">Setelah mitra menyetujui, pilih transfer bank atau QRIS di dashboard, lalu tekan “Saya sudah bayar”. Admin akan mengonfirmasi.</p></details>
+<details><summary>Berapa lama sewa minimal?</summary><p class="mu">Anda dapat memilih 1, 3, 6, atau 12 bulan.</p></details>
+<details><summary>Bagaimana menjadi mitra?</summary><p class="mu">Daftar sebagai mitra. Setelah akun diverifikasi admin, Anda bisa menambahkan ruko sendiri.</p></details></div></div></section>
+<section id="kontak" style="background:#fff"><div class="w"><h2>Kontak</h2><div class="g"><div class="c"><b>WhatsApp</b><a id="kw" target="_blank" rel="noopener"></a></div><div class="c"><b>Email</b><a id="ke"></a></div><div class="c"><b>Lokasi</b><a id="km" target="_blank" rel="noopener">Buka di Google Maps</a></div></div></div></section>
+</div>
+<div id="dash" class="w" hidden style="padding:24px 20px 60px"></div>
+<footer>© <span id="yr"></span> RukoKita. Semua hak dilindungi.</footer>
+<div id="md"><div id="mb"></div></div><div id="toast"></div>
+<script>
+const $=s=>document.querySelector(s),esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const rp=n=>'Rp'+Number(n||0).toLocaleString('id-ID'),uid=()=>Math.random().toString(36).slice(2,9);
+const KEY='rukokita_v1',SES='rukokita_ses',T={usaha:['Usaha','Tempat usaha','Warung, studio, bengkel, dan usaha rintisan.','🏪'],kantor:['Kantor','Kantor','Ruang kerja rapi untuk tim kecil.','🏢'],toko:['Toko','Toko','Etalase di jalan ramai untuk retail dan kuliner.','🛍️'],gudang:['Gudang','Gudang kecil','Penyimpanan stok dan barang dagangan.','📦']};
+const ST={menunggu:['Menunggu mitra','wt'],disetujui:['Menunggu pembayaran','wt'],dibayar:['Menunggu konfirmasi','wt'],aktif:['Aktif / Lunas','ok'],ditolak:['Ditolak','no'],batal:['Dibatalkan','no']};
+let D,me=null,dash=false,tab='';
+const save=()=>localStorage.setItem(KEY,JSON.stringify(D));
+async function sha(s){s='rukokita:'+s;if(window.crypto&&crypto.subtle){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}let h=5381;for(const c of s)h=((h<<5)+h+c.charCodeAt(0))>>>0;return'x'+h}
+const LIST=[['usaha','Ruko Margonda Raya No. 12','Depok','Jl. Margonda Raya, Pancoran Mas',72,2,6500000],['usaha','Ruko Sawangan Square','Depok','Jl. Raya Sawangan, Pancoran Mas',60,2,4800000],['usaha','Ruko Pamulang Permai','Tangerang Selatan','Jl. Raya Pamulang, Pamulang',54,2,4200000],['usaha','Ruko Cinere Point','Depok','Jl. Cinere Raya, Limo',66,3,5500000],
+['kantor','Ruko Kantor BSD Boulevard','Tangerang Selatan','BSD City, Serpong',120,3,14500000],['kantor','Kantor Ruko Kelapa Dua','Tangerang','Jl. Boulevard Kelapa Dua',90,3,9800000],['kantor','Ruko Kantor Cibubur Raya','Jakarta Timur','Jl. Alternatif Cibubur',84,3,8500000],['kantor','Kantor Ruko TB Simatupang','Jakarta Selatan','Jl. TB Simatupang, Cilandak',110,3,16000000],
+['toko','Ruko Toko Dewi Sartika','Depok','Jl. Dewi Sartika, Pancoran Mas',48,2,3900000],['toko','Toko Ruko Ciputat Raya','Tangerang Selatan','Jl. Ciputat Raya, Ciputat',56,2,5200000],['toko','Toko Ruko Juanda Depok','Depok','Jl. Juanda, Sukmajaya',60,2,6000000],['toko','Toko Ruko Pondok Cabe','Tangerang Selatan','Jl. Pondok Cabe Raya',45,2,3600000],
+['gudang','Gudang Ruko Limo','Depok','Jl. Raya Limo, Limo',80,1,3800000],['gudang','Gudang Kecil Serpong','Tangerang Selatan','Jl. Raya Serpong',100,1,4500000],['gudang','Gudang Ruko Bojongsari','Depok','Jl. Bojongsari Raya',70,1,3200000],['gudang','Gudang Kecil Pondok Ranji','Tangerang Selatan','Jl. Pondok Ranji, Ciputat Timur',90,1,4000000]];
+async function seed(){
+ const u=async(n,name,role,pw)=>({id:uid(),u:n,name,role,hash:await sha(pw),status:'aktif',phone:'',email:n+'@rukokita.id'});
+ const a=await u('admin','Admin RukoKita','admin','admin123'),m1=await u('mitra','Mitra Demo','mitra','mitra123'),m2=await u('mitra2','Mitra Kedua','mitra','mitra123'),p=await u('penyewa','Penyewa Demo','penyewa','penyewa123');
+ return{users:[a,m1,m2,p],ruko:LIST.map((r,i)=>({id:uid(),owner:i%2?m2.id:m1.id,type:r[0],name:r[1],city:r[2],addr:r[3],size:r[4],floors:r[5],price:r[6],desc:'Ruko '+T[r[0]][1].toLowerCase()+' siap pakai, akses jalan mudah, listrik dan air tersedia.',status:'aktif'})),book:[],cfg:{wa:'6281398863711',email:'halo@rukokita.id',maps:'https://maps.app.goo.gl/RPVSDmrDrXzMcLoY7',fee:5,bank:[],qris:''}}}
+function toast(t){const e=$('#toast');e.textContent=t;e.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>e.style.display='none',3200)}
+function M(h){$('#mb').innerHTML=h;$('#md').style.display='flex'}const X=()=>$('#md').style.display='none';
+$('#md').addEventListener('mousedown',e=>{if(e.target.id==='md')X()});
+const need=(...r)=>{if(me&&r.includes(me.role)&&me.status!=='blok')return true;toast('Anda tidak memiliki hak akses untuk aksi ini.');return false};
+const ownerOK=r=>me&&(me.role==='admin'||(me.role==='mitra'&&r.owner===me.id));
+const rk=id=>D.ruko.find(r=>r.id===id),us=id=>D.users.find(u=>u.id===id)||{name:'-'};
+const endOf=b=>{const d=new Date(b.start);d.setMonth(d.getMonth()+b.months);return d.toISOString().slice(0,10)};
+const busy=(rid,s,m)=>{const e=new Date(s);e.setMonth(e.getMonth()+m);return D.book.some(b=>b.ruko===rid&&['disetujui','dibayar','aktif'].includes(b.status)&&new Date(b.start)<e&&new Date(endOf(b))>new Date(s))};
+
+function navR(){const c=D.cfg;$('#nv').innerHTML=`<a href="#" class="brand" data-a="home">RukoKita</a><a href="#jenis" data-a="site">Jenis Ruko</a><a href="#daftar" data-a="site">Daftar Ruko</a><a href="#cara" data-a="site">Cara Kerja</a><a href="#masuk" data-a="site">Cara Masuk</a><a href="#faq" data-a="site">FAQ</a><a href="#kontak" data-a="site">Kontak</a><span class="sp"></span>`+(me?`<span>Halo, ${esc(me.name)}</span><button class="b y" data-a="dash">Dashboard</button><button class="b o" data-a="pw">Ganti password</button><button class="b o" data-a="out">Keluar</button>`:`<button class="b o" data-a="login">Masuk</button><button class="b y" data-a="reg">Daftar</button>`);
+ $('#kw').href='https://wa.me/'+c.wa;$('#kw').textContent='+'+c.wa.replace(/^62/,'62 ');$('#ke').href='mailto:'+c.email;$('#ke').textContent=c.email;$('#km').href=c.maps;$('#yr').textContent=new Date().getFullYear()}
+function homeR(){
+ $('#ft').innerHTML='<option value="">Semua jenis</option>'+Object.entries(T).map(([k,v])=>`<option value="${k}">${v[1]}</option>`).join('');
+ $('#jg').innerHTML=Object.entries(T).map(([k,v])=>`<div class="c t" data-a="tp" data-id="${k}"><span class="tg">${v[0]}</span><h3>${v[1]}</h3><span class="mu">${v[2]}</span><b>${D.ruko.filter(r=>r.type===k&&r.status==='aktif').length} ruko tersedia</b></div>`).join('');listR()}
+function listR(){
+ const q=$('#fq').value.toLowerCase(),t=$('#ft').value,m=+$('#fm').value||1e12;
+ const L=D.ruko.filter(r=>r.status==='aktif'&&us(r.owner).status==='aktif'&&(!t||r.type===t)&&r.price<=m&&(r.city+' '+r.addr+' '+r.name).toLowerCase().includes(q));
+ $('#cnt').textContent=L.length+' ruko ditemukan';
+ $('#rg').innerHTML=L.map(r=>`<div class="c"><div class="ic">${T[r.type][3]}</div><span class="tg">${T[r.type][0]}</span><h3>${esc(r.name)}</h3><span class="mu">${esc(r.addr)}, ${esc(r.city)}</span><span>${r.size} m² · ${r.floors} lantai</span><span class="mu">${esc(r.desc)}</span><div class="pr">${rp(r.price)}<small style="font:15px Barlow"> /bulan</small></div><div><button class="b s" data-a="sewa" data-id="${r.id}">Ajukan sewa</button> <a class="b s g" target="_blank" rel="noopener" href="https://wa.me/${D.cfg.wa}?text=${encodeURIComponent('Halo RukoKita, saya tertarik dengan '+r.name)}">Tanya WA</a></div></div>`).join('')||'<p class="mu">Belum ada ruko yang cocok.</p>'}
+
+function formAuth(reg){return `<h3>${reg?'Daftar akun':'Masuk'}</h3>${reg?`<label>Daftar sebagai</label><select id="a_r"><option value="penyewa">Penyewa</option><option value="mitra">Mitra (pemilik ruko)</option></select><label>Nama lengkap</label><input id="a_n"><div class="row"><div><label>No. WhatsApp</label><input id="a_p"></div><div><label>Email</label><input id="a_e" type="email"></div></div>`:''}<label>Username</label><input id="a_u" autocomplete="username"><label>Password${reg?' (min. 6 karakter)':''}</label><input id="a_w" type="password" autocomplete="${reg?'new':'current'}-password"><p><button class="b" data-a="${reg?'doreg':'dologin'}">${reg?'Daftar':'Masuk'}</button> <button class="b g" data-a="x">Batal</button></p>${reg?'':'<p class="mu">Akun demo: penyewa / penyewa123, mitra / mitra123, admin / admin123</p>'}`}
+async function doLogin(){const u=$('#a_u').value.trim().toLowerCase(),h=await sha($('#a_w').value),x=D.users.find(z=>z.u===u&&z.hash===h);if(!x)return toast('Username atau password salah.');if(x.status==='blok')return toast('Akun diblokir. Hubungi admin.');me=x;localStorage.setItem(SES,x.id);X();dash=true;tab='';render();toast('Selamat datang, '+x.name)}
+async function doReg(){const g=i=>$(i).value.trim(),u=g('#a_u').toLowerCase(),pw=$('#a_w').value;if(!g('#a_n')||!/^[a-z0-9_]{3,20}$/.test(u))return toast('Isi nama dan username (3–20 huruf kecil/angka).');if(pw.length<6)return toast('Password minimal 6 karakter.');if(D.users.some(z=>z.u===u))return toast('Username sudah dipakai.');
+ const role=$('#a_r').value,x={id:uid(),u,name:g('#a_n'),role,hash:await sha(pw),status:role==='mitra'?'menunggu':'aktif',phone:g('#a_p'),email:g('#a_e')};D.users.push(x);save();me=x;localStorage.setItem(SES,x.id);X();dash=true;tab='';render();toast(role==='mitra'?'Terdaftar. Menunggu verifikasi admin sebelum bisa memasang ruko.':'Pendaftaran berhasil.')}
+function sewaForm(id){const r=rk(id);if(!me)return M(formAuth(false));if(!need('penyewa'))return;
+ M(`<h3>Ajukan sewa</h3><b>${esc(r.name)}</b><p class="mu">${rp(r.price)}/bulan · biaya layanan ${D.cfg.fee}%</p><div class="row"><div><label>Mulai sewa</label><input id="s_d" type="date" min="${new Date().toISOString().slice(0,10)}"></div><div><label>Lama sewa</label><select id="s_m"><option value="1">1 bulan</option><option value="3">3 bulan</option><option value="6">6 bulan</option><option value="12">12 bulan</option></select></div></div><label>Catatan untuk mitra (usaha yang akan dijalankan)</label><textarea id="s_n" rows="3"></textarea><p><button class="b" data-a="dosewa" data-id="${id}">Kirim pengajuan</button> <button class="b g" data-a="x">Batal</button></p>`)}
+function doSewa(id){if(!need('penyewa'))return;const r=rk(id),s=$('#s_d').value,m=+$('#s_m').value;if(!s)return toast('Pilih tanggal mulai.');if(busy(id,s,m))return toast('Ruko sudah dipesan pada periode itu.');
+ const base=r.price*m,fee=Math.round(base*D.cfg.fee/100);D.book.push({id:uid(),ruko:id,tenant:me.id,months:m,start:s,base,fee,total:base+fee,status:'menunggu',method:'',ref:'',note:$('#s_n').value.trim(),ts:Date.now()});save();X();tab='';dash=true;render();toast('Pengajuan terkirim ke mitra.')}
+function payForm(id){const b=D.book.find(x=>x.id===id),c=D.cfg;if(!b||b.tenant!==me.id||b.status!=='disetujui')return;
+ M(`<h3>Pembayaran</h3><p>Total: <b>${rp(b.total)}</b> (sewa ${rp(b.base)} + layanan ${rp(b.fee)})</p><label>Metode</label><select id="p_m"><option value="Transfer bank">Transfer bank</option><option value="QRIS">QRIS</option></select><div id="pi" class="mu">${payInfo('Transfer bank')}</div><label>Nama pengirim / nomor referensi</label><input id="p_r"><p><button class="b" data-a="dopay" data-id="${id}">Saya sudah bayar</button> <button class="b g" data-a="x">Tutup</button></p>`)}
+function payInfo(m){const c=D.cfg;if(m==='QRIS')return c.qris?`<img src="${esc(c.qris)}" alt="QRIS" style="max-width:240px;width:100%">`:'QRIS belum diatur admin. Hubungi WhatsApp admin.';return c.bank.length?c.bank.map(x=>`<p><b>${esc(x.bank)}</b>: ${esc(x.no)}<br>a.n. ${esc(x.an)}</p>`).join(''):'Rekening belum diatur admin. Hubungi WhatsApp admin.'}
+function doPay(id){const b=D.book.find(x=>x.id===id);if(!need('penyewa')||b.tenant!==me.id||b.status!=='disetujui')return;if(!$('#p_r').value.trim())return toast('Isi nama pengirim atau nomor referensi.');b.method=$('#p_m').value;b.ref=$('#p_r').value.trim();b.status='dibayar';save();X();render();toast('Terima kasih. Menunggu konfirmasi admin.')}
+
+function bkTable(L){const R=me.role;return `<div class="tb"><table><tr><th>Ruko</th>${R!=='penyewa'?'<th>Penyewa</th>':''}<th>Periode</th><th>Total</th><th>Status</th><th>Aksi</th></tr>${L.map(b=>{const r=rk(b.ruko)||{name:'(dihapus)',owner:''},s=ST[b.status];let a='';
+ if(R==='penyewa'){if(b.status==='disetujui')a+=`<button class="b s" data-a="pay" data-id="${b.id}">Bayar</button> `;if(['menunggu','disetujui'].includes(b.status))a+=`<button class="b s r" data-a="cx" data-id="${b.id}">Batal</button>`}
+ if(['mitra','admin'].includes(R)&&b.status==='menunggu'&&ownerOK(r))a+=`<button class="b s" data-a="ap" data-id="${b.id}">Setujui</button> <button class="b s r" data-a="rj" data-id="${b.id}">Tolak</button>`;
+ if(R==='admin'&&b.status==='dibayar')a+=`<button class="b s" data-a="ok" data-id="${b.id}">Konfirmasi lunas</button> <button class="b s r" data-a="rj" data-id="${b.id}">Tolak</button>`;
+ return `<tr><td>${esc(r.name)}</td>${R!=='penyewa'?`<td>${esc(us(b.tenant).name)}<br><span class="mu">${esc(us(b.tenant).phone)}</span></td>`:''}<td>${b.start}<br><span class="mu">${b.months} bln</span></td><td>${rp(R==='mitra'?b.base:b.total)}${b.ref?`<br><span class="mu">${esc(b.method)}: ${esc(b.ref)}</span>`:''}</td><td><span class="st2 ${s[1]}">${s[0]}</span></td><td>${a}</td></tr>`}).join('')||'<tr><td colspan="6" class="mu">Belum ada data.</td></tr>'}</table></div>`}
+function rukoTable(L,adm){return `<div class="tb"><table><tr><th>Ruko</th><th>Jenis</th><th>Harga/bln</th><th>Status</th><th>Aksi</th></tr>${L.map(r=>`<tr><td>${esc(r.name)}<br><span class="mu">${esc(r.city)}${adm?' · '+esc(us(r.owner).name):''}</span></td><td>${T[r.type][1]}</td><td>${rp(r.price)}</td><td><span class="st2 ${r.status==='aktif'?'ok':'no'}">${r.status}</span></td><td><button class="b s g" data-a="rked" data-id="${r.id}">Ubah</button> <button class="b s g" data-a="rkoff" data-id="${r.id}">${r.status==='aktif'?'Nonaktifkan':'Aktifkan'}</button> <button class="b s r" data-a="rkdel" data-id="${r.id}">Hapus</button></td></tr>`).join('')||'<tr><td colspan="5" class="mu">Belum ada ruko.</td></tr>'}</table></div>`}
+function rukoForm(id){if(!need('mitra','admin'))return;if(me.role==='mitra'&&me.status!=='aktif')return toast('Akun mitra Anda belum diverifikasi admin.');const r=id?rk(id):{type:'usaha',name:'',city:'',addr:'',size:'',floors:1,price:'',desc:''};if(id&&!ownerOK(r))return toast('Bukan ruko Anda.');
+ M(`<h3>${id?'Ubah':'Tambah'} ruko</h3><label>Nama ruko</label><input id="r_n" value="${esc(r.name)}"><div class="row"><div><label>Jenis</label><select id="r_t">${Object.entries(T).map(([k,v])=>`<option value="${k}" ${r.type===k?'selected':''}>${v[1]}</option>`).join('')}</select></div><div><label>Kota</label><input id="r_c" value="${esc(r.city)}"></div></div><label>Alamat</label><input id="r_a" value="${esc(r.addr)}"><div class="row"><div><label>Luas (m²)</label><input id="r_s" type="number" value="${r.size}"></div><div><label>Lantai</label><input id="r_f" type="number" value="${r.floors}"></div><div><label>Harga/bulan (Rp)</label><input id="r_p" type="number" value="${r.price}"></div></div><label>Deskripsi</label><textarea id="r_d" rows="3">${esc(r.desc)}</textarea><p><button class="b" data-a="rksave" data-id="${id||''}">Simpan</button> <button class="b g" data-a="x">Batal</button></p>`)}
+function rukoSave(id){if(!need('mitra','admin'))return;const v=i=>$(i).value.trim(),o={type:v('#r_t'),name:v('#r_n'),city:v('#r_c'),addr:v('#r_a'),size:+v('#r_s'),floors:+v('#r_f')||1,price:+v('#r_p'),desc:v('#r_d')};if(!o.name||!o.city||o.price<=0)return toast('Lengkapi nama, kota, dan harga.');
+ if(id){const r=rk(id);if(!ownerOK(r))return;Object.assign(r,o)}else D.ruko.push({id:uid(),owner:me.id,status:'aktif',...o});save();X();render();toast('Ruko tersimpan.')}
+function cfgForm(){const c=D.cfg;return `<div class="c"><h3>Pengaturan situs dan pembayaran</h3><div class="row"><div><label>WhatsApp (format 62…)</label><input id="c_w" value="${esc(c.wa)}"></div><div><label>Email</label><input id="c_e" value="${esc(c.email)}"></div><div><label>Biaya layanan (%)</label><input id="c_f" type="number" value="${c.fee}"></div></div><label>Link Google Maps</label><input id="c_m" value="${esc(c.maps)}"><label>Rekening (satu per baris: Bank | Nomor | Atas nama)</label><textarea id="c_b" rows="3">${c.bank.map(x=>x.bank+' | '+x.no+' | '+x.an).join('\n')}</textarea><label>Gambar QRIS (unggah)</label><input id="c_q" type="file" accept="image/*"><p><button class="b" data-a="cfgsave">Simpan</button></p></div>`}
+async function cfgSave(){if(!need('admin'))return;const c=D.cfg;c.wa=$('#c_w').value.replace(/\D/g,'');c.email=$('#c_e').value.trim();c.fee=Math.max(0,+$('#c_f').value||0);c.maps=$('#c_m').value.trim();c.bank=$('#c_b').value.split('\n').map(l=>l.split('|').map(x=>x.trim())).filter(a=>a[1]).map(a=>({bank:a[0],no:a[1],an:a[2]||''}));
+ const f=$('#c_q').files[0];if(f){if(f.size>400000)return toast('Gambar QRIS maksimal 400 KB.');c.qris=await new Promise(r=>{const x=new FileReader();x.onload=()=>r(x.result);x.readAsDataURL(f)})}save();render();toast('Pengaturan tersimpan.')}
+
+function dashR(){const R=me.role,d=$('#dash');let t=tab,tabs,body='';
+ const mine=D.book.filter(b=>R==='penyewa'?b.tenant===me.id:R==='mitra'?(rk(b.ruko)||{}).owner===me.id:true).sort((a,b)=>b.ts-a.ts);
+ if(R==='penyewa'){tabs=[['bk','Pengajuan saya']];t=t||'bk';body=bkTable(mine)}
+ if(R==='mitra'){tabs=[['rk','Ruko saya'],['bk','Permintaan sewa']];t=t||'rk';const L=D.ruko.filter(r=>r.owner===me.id),inc=mine.filter(b=>b.status==='aktif').reduce((s,b)=>s+b.base,0);
+  body=t==='rk'?(me.status!=='aktif'?'<p class="st2 wt">Akun Anda menunggu verifikasi admin sebelum bisa memasang ruko.</p>':`<p><button class="b" data-a="rkadd">+ Tambah ruko</button></p>`)+rukoTable(L,false):`<p class="mu">Pendapatan sewa aktif: <b>${rp(inc)}</b></p>`+bkTable(mine)}
+ if(R==='admin'){tabs=[['sm','Ringkasan'],['bk','Transaksi'],['us','Pengguna'],['rk','Semua ruko'],['cf','Pengaturan']];t=t||'sm';
+  if(t==='sm'){const rev=D.book.filter(b=>b.status==='aktif'),pend=D.book.filter(b=>b.status==='dibayar').length;body=`<div class="g"><div class="c"><span class="mu">Pengguna</span><span class="sv">${D.users.length}</span></div><div class="c"><span class="mu">Ruko</span><span class="sv">${D.ruko.length}</span></div><div class="c"><span class="mu">Pembayaran perlu dikonfirmasi</span><span class="sv">${pend}</span></div><div class="c"><span class="mu">Total transaksi lunas</span><span class="sv">${rp(rev.reduce((s,b)=>s+b.total,0))}</span></div><div class="c"><span class="mu">Pendapatan platform</span><span class="sv">${rp(rev.reduce((s,b)=>s+b.fee,0))}</span></div></div>`}
+  if(t==='bk')body=bkTable(mine);if(t==='rk')body=rukoTable(D.ruko,true);if(t==='cf')body=cfgForm();
+  if(t==='us')body=`<div class="tb"><table><tr><th>Nama</th><th>Username</th><th>Peran</th><th>Status</th><th>Aksi</th></tr>${D.users.map(u=>`<tr><td>${esc(u.name)}<br><span class="mu">${esc(u.phone)}</span></td><td>${esc(u.u)}</td><td>${u.role}</td><td><span class="st2 ${u.status==='aktif'?'ok':'no'}">${u.status}</span></td><td>${u.role==='admin'?'':`${u.status!=='aktif'?`<button class="b s" data-a="uv" data-id="${u.id}">Aktifkan</button> `:''}${u.status!=='blok'?`<button class="b s r" data-a="ub" data-id="${u.id}">Blokir</button>`:''}`}</td></tr>`).join('')}</table></div>`}
+ tab=t;d.innerHTML=`<h2 style="font-size:38px">Dashboard ${R==='admin'?'Admin':R==='mitra'?'Mitra':'Penyewa'}</h2><p class="mu">Masuk sebagai ${esc(me.name)} (${R})</p><div class="tab">${tabs.map(x=>`<button class="${t===x[0]?'on':''}" data-a="tab" data-id="${x[0]}">${x[1]}</button>`).join('')}</div>${body}`}
+function render(){navR();homeR();const on=dash&&me;if(!on)dash=false;$('#site').hidden=!on?false:true;$('#dash').hidden=!on;if(on)dashR()}
+
+document.addEventListener('click',async e=>{const el=e.target.closest('[data-a]');if(!el)return;const a=el.dataset.a,id=el.dataset.id,bk=()=>D.book.find(x=>x.id===id);
+ if(a==='home'){e.preventDefault();dash=false;render();scrollTo(0,0)}else if(a==='site'){dash=false;render()}
+ else if(a==='login')M(formAuth(false));else if(a==='reg')M(formAuth(true));else if(a==='dologin')doLogin();else if(a==='doreg')doReg();else if(a==='x')X();
+ else if(a==='out'){me=null;dash=false;localStorage.removeItem(SES);render()}else if(a==='dash'){dash=true;tab='';render()}else if(a==='tab'){tab=id;render()}
+ else if(a==='tp'){$('#ft').value=id;listR();$('#daftar').scrollIntoView()}else if(a==='sewa')sewaForm(id);else if(a==='dosewa')doSewa(id);
+ else if(a==='pw')M(`<h3>Ganti password</h3><label>Password lama</label><input id="w0" type="password"><label>Password baru (min. 6)</label><input id="w1" type="password"><p><button class="b" data-a="dopw">Simpan</button> <button class="b g" data-a="x">Batal</button></p>`);
+ else if(a==='dopw'){if(await sha($('#w0').value)!==me.hash)return toast('Password lama salah.');if($('#w1').value.length<6)return toast('Password baru minimal 6 karakter.');me.hash=await sha($('#w1').value);save();X();toast('Password diganti.')}
+ else if(a==='pay')payForm(id);else if(a==='dopay')doPay(id);
+ else if(a==='cx'){const b=bk();if(need('penyewa')&&b.tenant===me.id&&['menunggu','disetujui'].includes(b.status)){b.status='batal';save();render()}}
+ else if(a==='ap'||a==='rj'){const b=bk(),r=rk(b.ruko);if(need('mitra','admin')&&r&&ownerOK(r)||(me.role==='admin'&&a==='rj')){if(a==='ap'&&busy(b.ruko,b.start,b.months))return toast('Periode bentrok dengan sewa lain.');b.status=a==='ap'?'disetujui':'ditolak';save();render()}}
+ else if(a==='ok'){if(need('admin')){const b=bk();b.status='aktif';save();render();toast('Pembayaran dikonfirmasi.')}}
+ else if(a==='rkadd')rukoForm();else if(a==='rked')rukoForm(id);else if(a==='rksave')rukoSave(id);
+ else if(a==='rkoff'){const r=rk(id);if(need('mitra','admin')&&ownerOK(r)){r.status=r.status==='aktif'?'nonaktif':'aktif';save();render()}}
+ else if(a==='rkdel'){const r=rk(id);if(need('mitra','admin')&&ownerOK(r)&&confirm('Hapus ruko ini?')){D.ruko=D.ruko.filter(x=>x.id!==id);save();render()}}
+ else if(a==='uv'||a==='ub'){if(need('admin')){const u=us(id);u.status=a==='uv'?'aktif':'blok';save();render()}}else if(a==='cfgsave')cfgSave()});
+document.addEventListener('change',e=>{if(e.target.id==='p_m')$('#pi').innerHTML=payInfo(e.target.value)});
+['fgo'].forEach(i=>$('#'+i).addEventListener('click',listR));['fq','fm'].forEach(i=>$('#'+i).addEventListener('keydown',e=>e.key==='Enter'&&listR()));$('#ft').addEventListener('change',listR);
+(async()=>{try{D=JSON.parse(localStorage.getItem(KEY))}catch(e){}if(!D||!D.users){D=await seed();save()}me=D.users.find(u=>u.id===localStorage.getItem(SES))||null;if(me&&me.status==='blok')me=null;render()})();
+</script></body></html>
